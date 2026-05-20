@@ -1,0 +1,1120 @@
+[
+    {
+        "id": "447eef04ae830ed9",
+        "type": "tab",
+        "label": "PR5_NODE_RED_UI",
+        "disabled": true,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "c2cb3b23754ceef1",
+        "type": "tab",
+        "label": "PR_5_TELEGRAM",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "067de42875161ee3",
+        "type": "mqtt-broker",
+        "name": "hivemq",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ee0b17f4bdf44464",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "0f91d4fd76175283",
+        "type": "ui_tab",
+        "name": "Мониторинг",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "d9fe6faaa65292bb",
+        "type": "ui_group",
+        "name": "Температура и влажность",
+        "tab": "0f91d4fd76175283",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "cbe0e4ee11ae6f22",
+        "type": "ui_group",
+        "name": "Аналитика",
+        "tab": "0f91d4fd76175283",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "432ee15c2dd5b489",
+        "type": "ui_group",
+        "name": "Статус устройства",
+        "tab": "0f91d4fd76175283",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "73f797de1e3da08e",
+        "type": "ui_tab",
+        "name": "Управление",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "d1bc58532d59248c",
+        "type": "ui_group",
+        "name": "Управление LED",
+        "tab": "73f797de1e3da08e",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "cf04483f5de67e2a",
+        "type": "telegram bot",
+        "botname": "IoT Monitor 26fs02340",
+        "usernames": "",
+        "chatids": "",
+        "baseapiurl": "",
+        "testenvironment": false,
+        "updatemode": "polling",
+        "pollinterval": 300,
+        "usesocks": false,
+        "sockshost": "",
+        "socksprotocol": "socks5",
+        "socksport": 6667,
+        "socksusername": "anonymous",
+        "sockspassword": "",
+        "bothost": "",
+        "botpath": "",
+        "localbothost": "0.0.0.0",
+        "localbotport": 8443,
+        "publicbotport": 8443,
+        "privatekey": "",
+        "certificate": "",
+        "useselfsignedcertificate": false,
+        "sslterminated": false,
+        "verboselogging": false
+    },
+    {
+        "id": "e35dcd0185f9ae28",
+        "type": "mqtt in",
+        "z": "447eef04ae830ed9",
+        "name": "MQTT: Состояние",
+        "topic": "edu/iot26fs02340/esp32_01/state",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "067de42875161ee3",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 290,
+        "y": 480,
+        "wires": [
+            [
+                "bba6931e77efd910"
+            ]
+        ]
+    },
+    {
+        "id": "bba6931e77efd910",
+        "type": "function",
+        "z": "447eef04ae830ed9",
+        "name": "Упаковать в JSON",
+        "func": "let parsed;\ntry {\n    parsed = JSON.parse(msg.payload);\n} catch(e) {\n    node.warn(\"Не удалось разобрать JSON: \" + msg.payload);\n    return null;\n}\n\nlet stateObject = {\n    device: parsed.device,\n    led: parsed.led_on,\n    note: parsed.note || \"\",\n    timestamp: parsed.timestamp\n}\n\nmsg.payload = stateObject\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 480,
+        "wires": [
+            [
+                "c5d7c2b8a7575bd2",
+                "a167d58a9fd19776"
+            ]
+        ]
+    },
+    {
+        "id": "17400cf28a7cfe34",
+        "type": "mqtt in",
+        "z": "447eef04ae830ed9",
+        "name": "mqtt in: telemetry",
+        "topic": "edu/iot26fs02340/esp32_01/telemetry/#",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "067de42875161ee3",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 300,
+        "y": 660,
+        "wires": [
+            [
+                "91c9c108d00e46b7"
+            ]
+        ]
+    },
+    {
+        "id": "91c9c108d00e46b7",
+        "type": "function",
+        "z": "447eef04ae830ed9",
+        "name": "Передать телеметрию",
+        "func": "// Разбираем телеметрию — один узел принимает и температуру и влажность\nlet value = parseFloat(msg.payload);\nif (isNaN(value)) return [null, null];\n\nlet isTemp = msg.topic.includes(\"temperature\");\nlet isHum = msg.topic.includes(\"humidity\");\n\n// Сообщение для температуры\nlet msgTemp = isTemp ? {\n    payload: value,\n    topic: \"Температура\"\n} : null;\n\n// Сообщение для влажности\nlet msgHum = isHum ? {\n    payload: value,\n    topic: \"Влажность\"\n} : null;\n\nreturn [msgTemp, msgHum];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 550,
+        "y": 660,
+        "wires": [
+            [
+                "4e5067bb469f5a80",
+                "aec5ac2439d09ffd",
+                "a375fd0d9519fde2",
+                "e9908b3ae21f6f64"
+            ],
+            [
+                "b4c5f7b14d26cc68",
+                "baadd03def18f75f",
+                "5c516ff811f5f2ff"
+            ]
+        ]
+    },
+    {
+        "id": "a167d58a9fd19776",
+        "type": "function",
+        "z": "447eef04ae830ed9",
+        "name": "Сохранить состояние",
+        "func": "let state = global.get(\"deviceState\") || {\n    device: \"esp32_01\",\n    led: false,\n    note: '',\n    timestamp: null\n};\n\nstate = msg.payload;\n\n// Сохраняем в глобальный контекст\nglobal.set(\"deviceState\", state);\n\n// Также фиксируем время активности устройства\nglobal.set(\"deviceLastSeen\", Date.now());\n\nreturn null; // Ничего не отправляем дальше",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c5d7c2b8a7575bd2",
+        "type": "debug",
+        "z": "447eef04ae830ed9",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": true,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 730,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "4e5067bb469f5a80",
+        "type": "ui_gauge",
+        "z": "447eef04ae830ed9",
+        "name": "",
+        "group": "d9fe6faaa65292bb",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Температура",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": "-20",
+        "max": "60",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "18",
+        "seg2": "26",
+        "diff": false,
+        "className": "",
+        "x": 780,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "b4c5f7b14d26cc68",
+        "type": "ui_gauge",
+        "z": "447eef04ae830ed9",
+        "name": "",
+        "group": "d9fe6faaa65292bb",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Влажность",
+        "label": "%",
+        "format": "{{value}}",
+        "min": "0",
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "18",
+        "seg2": "26",
+        "diff": false,
+        "className": "",
+        "x": 770,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "aec5ac2439d09ffd",
+        "type": "ui_chart",
+        "z": "447eef04ae830ed9",
+        "name": "",
+        "group": "d9fe6faaa65292bb",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "label": "Температура (история)",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": "10",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 970,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e9908b3ae21f6f64",
+        "type": "function",
+        "z": "447eef04ae830ed9",
+        "name": "Среднее температуры",
+        "func": "// Скользящее среднее температуры за последние 10 измерений\nlet history = flow.get(\"temp_history\") || [];\n\nhistory.push(msg.payload);\nif (history.length > 10) history.shift();\nflow.set(\"temp_history\", history);\n\nlet avg = history.reduce((a, b) => a + b, 0) / history.length;\n\nnode.log(\"[AVG T] История: [\" + history.join(\", \") + \"]\");\nnode.log(\"[AVG T] Среднее (\" + history.length + \" знач.): \" + avg.toFixed(2));\n\nmsg.topic   = \"edu/iot26fs02340/analytics/avg_temperature\";\nmsg.payload = parseFloat(avg.toFixed(2));\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1130,
+        "y": 620,
+        "wires": [
+            [
+                "7d84925555e39d6c"
+            ]
+        ]
+    },
+    {
+        "id": "baadd03def18f75f",
+        "type": "function",
+        "z": "447eef04ae830ed9",
+        "name": "Среднее влажности",
+        "func": "// Скользящее среднее влажности за последние 10 измерений\nlet history = flow.get(\"hum_history\") || [];\n\nhistory.push(msg.payload);\nif (history.length > 10) history.shift();\nflow.set(\"hum_history\", history);\n\nlet avg = history.reduce((a, b) => a + b, 0) / history.length;\n\nnode.log(\"[AVG H] История: [\" + history.join(\", \") + \"]\");\nnode.log(\"[AVG H] Среднее (\" + history.length + \" знач.): \" + avg.toFixed(2));\n\nmsg.topic   = \"edu/iot26fs02340/analytics/avg_humidity\";\nmsg.payload = parseFloat(avg.toFixed(2));\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1120,
+        "y": 720,
+        "wires": [
+            [
+                "8e841405f8582f19"
+            ]
+        ]
+    },
+    {
+        "id": "a375fd0d9519fde2",
+        "type": "function",
+        "z": "447eef04ae830ed9",
+        "name": "Min/Max температуры",
+        "func": "// Минимум и максимум температуры за последние 10 измерений\nlet history = flow.get(\"temp_minmax_history\") || [];\n\nhistory.push(msg.payload);\nif (history.length > 10) history.shift();\nflow.set(\"temp_minmax_history\", history);\n\nlet minVal = Math.min(...history);\nlet maxVal = Math.max(...history);\n\nnode.log(\"[MINMAX T] Min=\" + minVal.toFixed(2)\n         + \" Max=\" + maxVal.toFixed(2)\n         + \" (\" + history.length + \" знач.)\");\n\n// Два сообщения из одного выхода\nlet msgMin = {\n    topic:   \"edu/iot26fs02340/analytics/min_temperature\",\n    payload: parseFloat(minVal.toFixed(2))\n};\nlet msgMax = {\n    topic:   \"edu/iot26fs02340/analytics/max_temperature\",\n    payload: parseFloat(maxVal.toFixed(2))\n};\n\nreturn [msgMin, msgMax];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1120,
+        "y": 540,
+        "wires": [
+            [
+                "0c670b6f81d408d5"
+            ],
+            [
+                "6723fd6bed1b32ed"
+            ]
+        ]
+    },
+    {
+        "id": "5c516ff811f5f2ff",
+        "type": "function",
+        "z": "447eef04ae830ed9",
+        "name": "Min/Max влажности",
+        "func": "// Минимум и максимум влажности за последние 10 измерений\nlet history = flow.get(\"hum_minmax_history\") || [];\n\nhistory.push(msg.payload);\nif (history.length > 10) history.shift();\nflow.set(\"hum_minmax_history\", history);\n\nlet minVal = Math.min(...history);\nlet maxVal = Math.max(...history);\n\nnode.log(\"[MINMAX H] Min=\" + minVal.toFixed(2)\n         + \" Max=\" + maxVal.toFixed(2)\n         + \" (\" + history.length + \" знач.)\");\n\nlet msgMin = {\n    topic:   \"edu/iot26fs02340/analytics/min_humidity\",\n    payload: parseFloat(minVal.toFixed(2))\n};\nlet msgMax = {\n    topic:   \"edu/iot26fs02340/analytics/max_humidity\",\n    payload: parseFloat(maxVal.toFixed(2))\n};\n\nreturn [msgMin, msgMax];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1120,
+        "y": 800,
+        "wires": [
+            [
+                "ae5ad972888272ce"
+            ],
+            [
+                "cd66fa651b62e286"
+            ]
+        ]
+    },
+    {
+        "id": "0c670b6f81d408d5",
+        "type": "ui_text",
+        "z": "447eef04ae830ed9",
+        "group": "cbe0e4ee11ae6f22",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Минимум Т",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1350,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "6723fd6bed1b32ed",
+        "type": "ui_text",
+        "z": "447eef04ae830ed9",
+        "group": "cbe0e4ee11ae6f22",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Максимум Т",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1350,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "7d84925555e39d6c",
+        "type": "ui_text",
+        "z": "447eef04ae830ed9",
+        "group": "cbe0e4ee11ae6f22",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Среднее Т",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1350,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "8e841405f8582f19",
+        "type": "ui_text",
+        "z": "447eef04ae830ed9",
+        "group": "cbe0e4ee11ae6f22",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Среднее H",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1350,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "cd66fa651b62e286",
+        "type": "ui_text",
+        "z": "447eef04ae830ed9",
+        "group": "cbe0e4ee11ae6f22",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Максимум H",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1350,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "ae5ad972888272ce",
+        "type": "ui_text",
+        "z": "447eef04ae830ed9",
+        "group": "cbe0e4ee11ae6f22",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Минимум H",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1350,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "0a7d38e5202316cc",
+        "type": "mqtt in",
+        "z": "447eef04ae830ed9",
+        "name": "mqtt in: status",
+        "topic": "edu/iot26fs02340/esp32_01/status",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "067de42875161ee3",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 290,
+        "y": 940,
+        "wires": [
+            [
+                "041ce8fdcd83de81"
+            ]
+        ]
+    },
+    {
+        "id": "041ce8fdcd83de81",
+        "type": "function",
+        "z": "447eef04ae830ed9",
+        "name": "Статус в текст",
+        "func": "// Преобразуем \"online\"/\"offline\" в читаемый текст с эмодзи\nif (msg.payload === \"online\") {\n    msg.payload = \"🟢 Online\";\n} else {\n    msg.payload = \"🔴 Offline\";\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 500,
+        "y": 940,
+        "wires": [
+            [
+                "c6f6f2153eba2fd0"
+            ]
+        ]
+    },
+    {
+        "id": "c6f6f2153eba2fd0",
+        "type": "ui_text",
+        "z": "447eef04ae830ed9",
+        "group": "432ee15c2dd5b489",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Статус",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 700,
+        "y": 940,
+        "wires": []
+    },
+    {
+        "id": "b0c8c431c21f0f3d",
+        "type": "ui_button",
+        "z": "447eef04ae830ed9",
+        "name": "",
+        "group": "d1bc58532d59248c",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "LED ON",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "LED_ON",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 280,
+        "y": 1060,
+        "wires": [
+            [
+                "872b146fe5c1ba85"
+            ]
+        ]
+    },
+    {
+        "id": "3751781a0e25edd8",
+        "type": "ui_button",
+        "z": "447eef04ae830ed9",
+        "name": "",
+        "group": "d1bc58532d59248c",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "LED OFF",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "LED_OFF",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 280,
+        "y": 1120,
+        "wires": [
+            [
+                "872b146fe5c1ba85"
+            ]
+        ]
+    },
+    {
+        "id": "872b146fe5c1ba85",
+        "type": "function",
+        "z": "447eef04ae830ed9",
+        "name": "JSON команда",
+        "func": "// Упаковываем текстовую команду от кнопки в JSON для устройства\nmsg.topic = \"edu/iot26fs02340/esp32_01/command\";\nmsg.payload = JSON.stringify({\n    command: msg.payload,  // LED_ON или LED_OFF\n    source: \"dashboard\",\n    timestamp: Date.now()\n});\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 500,
+        "y": 1080,
+        "wires": [
+            [
+                "6205caba9aa32296"
+            ]
+        ]
+    },
+    {
+        "id": "6205caba9aa32296",
+        "type": "mqtt out",
+        "z": "447eef04ae830ed9",
+        "name": "mqtt out: LED command",
+        "topic": "",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "067de42875161ee3",
+        "x": 770,
+        "y": 1080,
+        "wires": []
+    },
+    {
+        "id": "cb4fdcb44b0dc394",
+        "type": "telegram receiver",
+        "z": "c2cb3b23754ceef1",
+        "name": "IoT Monitor Bot",
+        "bot": "cf04483f5de67e2a",
+        "saveDataDir": "",
+        "filterCommands": false,
+        "hasinput": false,
+        "inputs": 0,
+        "handleallupdates": true,
+        "handleprocessupdates": false,
+        "x": 160,
+        "y": 80,
+        "wires": [
+            [
+                "d7715c2387a7669e",
+                "674e034f4f34a749"
+            ],
+            [
+                "674e034f4f34a749"
+            ]
+        ]
+    },
+    {
+        "id": "d7715c2387a7669e",
+        "type": "function",
+        "z": "c2cb3b23754ceef1",
+        "name": "Маршрутизатор команд",
+        "func": "// Сохраняем chatId для использования во всех ветвях\nmsg._chatId = msg.payload.chatId;\n\nlet type = msg.payload.type;\nlet content = msg.payload.content;\n\nif (type === \"callback_query\") {\n    let callbackMsg = {\n        _chatId: msg.payload.chatId,\n        payload: {\n            chatId:    msg.payload.chatId,\n            type:      \"callback_query\",\n            data:      msg.payload.content,\n            // Безопасное обращение — message может отсутствовать\n            messageId: msg.payload.message ? msg.payload.message.message_id : null\n        }\n    };\n    return [null, null, null, null, callbackMsg, null];\n}\n\n// Текстовые команды\nif (type === \"message\") {\n    if (content === \"/start\") return [msg, null, null, null, null, null];\n    if (content === \"/status\") return [null, msg, null, null, null, null];\n    if (content === \"/led_on\") return [null, null, msg, null, null, null];\n    if (content === \"/led_off\") return [null, null, null, msg, null, null];\n    if (content === \"/subscribe\" ||\n        content === \"/unsubscribe\") return [null, null, null, null, null, msg];\n}\n\nreturn [null, null, null, null, null, null];",
+        "outputs": 6,
+        "timeout": "1",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 80,
+        "wires": [
+            [
+                "c37d77e497d9dba1"
+            ],
+            [
+                "f744bb225a8a0b2f"
+            ],
+            [
+                "3b80a5fa7d93dd7c"
+            ],
+            [
+                "959afdab3d0158ac"
+            ],
+            [
+                "dd1bfd6b3514afdd"
+            ],
+            [
+                "f01845f7d2702787"
+            ]
+        ]
+    },
+    {
+        "id": "c37d77e497d9dba1",
+        "type": "function",
+        "z": "c2cb3b23754ceef1",
+        "name": "ответ /start",
+        "func": "// Получаем текущее состояние для формирования актуальных кнопок\nlet deviceState = global.get(\"deviceState\");\nlet subscriberId = flow.get(\"subscriber_chatId\");\nlet chatId = msg._chatId;\nlet isSubscribed = subscriberId === chatId;\n\n// Формируем список inline-кнопок — только актуальные команды\nlet buttons = [[\n    { text: \"📊 Статус\", callback_data: \"/status\" }\n]];\n\n// Кнопки управления LED — только если устройство онлайн\nlet lastSeen = global.get(\"deviceLastSeen\");\nlet isOnline = lastSeen && (Date.now() - lastSeen) < 30000;\n\nif (isOnline && deviceState) {\n    if (deviceState.led_on) {\n        buttons.push([{ text: \"💡 Выключить LED\", callback_data: \"/led_off\" }]);\n    } else {\n        buttons.push([{ text: \"⚫ Включить LED\", callback_data: \"/led_on\" }]);\n    }\n}\n\n// Кнопка подписки/отписки\nif (isSubscribed) {\n    buttons.push([{ text: \"🔕 Отписаться от уведомлений\", callback_data: \"/unsubscribe\" }]);\n} else {\n    buttons.push([{ text: \"🔔 Подписаться на уведомления\", callback_data: \"/subscribe\" }]);\n}\n\nmsg.payload = {\n    chatId: chatId,\n    type: \"message\",\n    content: \"👋 Привет! Я бот мониторинга IoT-устройства.\\n\\n\" +\n        \"📋 Доступные команды:\\n\" +\n        \"/status — текущее состояние устройства\\n\" +\n        \"/led_on — включить светодиод\\n\" +\n        \"/led_off — выключить светодиод\\n\" +\n        \"/subscribe — подписаться на уведомления\\n\" +\n        \"/unsubscribe — отписаться от уведомлений\\n\\n\" +\n        \"Или используйте кнопки ниже 👇\",\n    options: {\n        reply_markup: {\n            inline_keyboard: buttons\n        }\n    }\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 200,
+        "wires": [
+            [
+                "08c931b9bb30d70f"
+            ]
+        ]
+    },
+    {
+        "id": "f744bb225a8a0b2f",
+        "type": "function",
+        "z": "c2cb3b23754ceef1",
+        "name": "ответ /status",
+        "func": "// Запоминаем кто запросил статус — ответим именно ему\nflow.set(\"telegram_chatId\", msg._chatId);\nflow.set(\"cmd_send\", false);  // это запрос статуса, не команда\n\n// Формируем MQTT-команду STATUS\nmsg.topic = \"edu/iot26fs02340/esp32_01/command\";\nmsg.payload = JSON.stringify({\n    command: \"STATUS\",\n    source: \"telegram\",\n    timestamp: Date.now()\n});\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 260,
+        "wires": [
+            [
+                "d481bfb753316c9b",
+                "08c931b9bb30d70f"
+            ]
+        ]
+    },
+    {
+        "id": "d481bfb753316c9b",
+        "type": "mqtt out",
+        "z": "c2cb3b23754ceef1",
+        "name": "mqtt out: command",
+        "topic": "",
+        "qos": "1",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "067de42875161ee3",
+        "x": 1010,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "3b80a5fa7d93dd7c",
+        "type": "function",
+        "z": "c2cb3b23754ceef1",
+        "name": "ответ /led_on",
+        "func": "flow.set(\"telegram_chatId\", msg._chatId);\nflow.set(\"cmd_send\", true);  // ждём подтверждения выполнения\n\nmsg.topic = \"edu/iot26fs02340/esp32_01/command\";\nmsg.payload = JSON.stringify({\n    command: \"LED_ON\",\n    source: \"telegram\",\n    timestamp: Date.now()\n});\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 320,
+        "wires": [
+            [
+                "d481bfb753316c9b",
+                "08c931b9bb30d70f"
+            ]
+        ]
+    },
+    {
+        "id": "959afdab3d0158ac",
+        "type": "function",
+        "z": "c2cb3b23754ceef1",
+        "name": "ответ /led_off",
+        "func": "flow.set(\"telegram_chatId\", msg._chatId);\nflow.set(\"cmd_send\", true);  // ждём подтверждения выполнения\n\nmsg.topic = \"edu/iot26fs02340/esp32_01/command\";\nmsg.payload = JSON.stringify({\n    command: \"LED_OFF\",\n    source: \"telegram\",\n    timestamp: Date.now()\n});\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 380,
+        "wires": [
+            [
+                "d481bfb753316c9b",
+                "08c931b9bb30d70f"
+            ]
+        ]
+    },
+    {
+        "id": "dd1bfd6b3514afdd",
+        "type": "function",
+        "z": "c2cb3b23754ceef1",
+        "name": "обработка кнопок",
+        "func": "let chatId = msg.payload.chatId;\nlet command = msg.payload.data;  // /led_on, /led_off, /status, /subscribe, /unsubscribe\n\nflow.set(\"telegram_chatId\", chatId);\n\n// Подписка/отписка — не MQTT, просто сохраняем\nif (command === \"/subscribe\") {\n    flow.set(\"subscriber_chatId\", chatId);\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"✅ Вы подписались на уведомления!\"\n    };\n    return msg;  // идёт напрямую в telegram sender\n}\nif (command === \"/unsubscribe\") {\n    flow.set(\"subscriber_chatId\", null);\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"🔕 Вы отписались от уведомлений.\"\n    };\n    return msg;\n}\n\n// Команды устройству\nif (command === \"/status\") {\n    flow.set(\"cmd_send\", false);\n    msg.topic = \"edu/iot26fs02340/esp32_01/command\";\n    msg.payload = JSON.stringify({ command: \"STATUS\", source: \"telegram_button\", timestamp: Date.now() });\n    return msg;\n}\nif (command === \"/led_on\") {\n    flow.set(\"cmd_send\", true);\n    msg.topic = \"edu/iot26fs02340/esp32_01/command\";\n    msg.payload = JSON.stringify({ command: \"LED_ON\", source: \"telegram_button\", timestamp: Date.now() });\n    return msg;\n}\nif (command === \"/led_off\") {\n    flow.set(\"cmd_send\", true);\n    msg.topic = \"edu/iot26fs02340/esp32_01/command\";\n    msg.payload = JSON.stringify({ command: \"LED_OFF\", source: \"telegram_button\", timestamp: Date.now() });\n    return msg;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 690,
+        "y": 440,
+        "wires": [
+            [
+                "08c931b9bb30d70f",
+                "d481bfb753316c9b"
+            ]
+        ]
+    },
+    {
+        "id": "f01845f7d2702787",
+        "type": "function",
+        "z": "c2cb3b23754ceef1",
+        "name": "подписка на уведомления",
+        "func": "let chatId = msg._chatId;\nlet command = msg.payload.content;\n\nif (command === \"/subscribe\") {\n    flow.set(\"subscriber_chatId\", chatId);\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"✅ Вы подписались на уведомления!\\nТеперь вы будете получать оповещения об аномалиях и отключениях устройства.\"\n    };\n} else {\n    flow.set(\"subscriber_chatId\", null);\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"🔕 Вы отписались от уведомлений.\"\n    };\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 500,
+        "wires": [
+            [
+                "08c931b9bb30d70f"
+            ]
+        ]
+    },
+    {
+        "id": "08c931b9bb30d70f",
+        "type": "telegram sender",
+        "z": "c2cb3b23754ceef1",
+        "name": "",
+        "bot": "cf04483f5de67e2a",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 1410,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "674e034f4f34a749",
+        "type": "debug",
+        "z": "c2cb3b23754ceef1",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": true,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 370,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "873d1c737fc79f42",
+        "type": "mqtt in",
+        "z": "c2cb3b23754ceef1",
+        "name": "mqtt in: status",
+        "topic": "edu/iot26fs02340/esp32_01/status",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "067de42875161ee3",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 640,
+        "wires": [
+            [
+                "7f29de96fb7e6af7"
+            ]
+        ]
+    },
+    {
+        "id": "7f29de96fb7e6af7",
+        "type": "function",
+        "z": "c2cb3b23754ceef1",
+        "name": "Фильтр offline",
+        "func": "// Пропускаем только \"offline\" — \"online\" игнорируем\nif (msg.payload === \"offline\") return msg;\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 640,
+        "wires": [
+            [
+                "0b2898fb9a24f904"
+            ]
+        ]
+    },
+    {
+        "id": "0b2898fb9a24f904",
+        "type": "function",
+        "z": "c2cb3b23754ceef1",
+        "name": "Уведомление offline",
+        "func": "let chatId = flow.get(\"subscriber_chatId\");\nif (!chatId) return null;\n\nlet time = new Date().toLocaleTimeString(\"ru-RU\");\n\nmsg.payload = {\n    chatId:  chatId,\n    type:    \"message\",\n    content: `🔴 Устройство отключилось!\\n\\nesp32_01 не отвечает\\nВремя: ${time}\\n\\nПроверьте состояние оборудования.`\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 640,
+        "wires": [
+            [
+                "08c931b9bb30d70f"
+            ]
+        ]
+    }
+]
