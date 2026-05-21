@@ -3,7 +3,7 @@
         "id": "447eef04ae830ed9",
         "type": "tab",
         "label": "PR5_NODE_RED_UI",
-        "disabled": true,
+        "disabled": false,
         "info": "",
         "env": []
     },
@@ -841,10 +841,10 @@
         "wires": [
             [
                 "d7715c2387a7669e",
-                "674e034f4f34a749"
+                "e2e42905bd722fa2"
             ],
             [
-                "674e034f4f34a749"
+                "e2e42905bd722fa2"
             ]
         ]
     },
@@ -995,7 +995,7 @@
         "type": "function",
         "z": "c2cb3b23754ceef1",
         "name": "обработка кнопок",
-        "func": "let chatId = msg.payload.chatId;\nlet command = msg.payload.data;  // /led_on, /led_off, /status, /subscribe, /unsubscribe\n\nflow.set(\"telegram_chatId\", chatId);\n\n// Подписка/отписка — не MQTT, просто сохраняем\nif (command === \"/subscribe\") {\n    flow.set(\"subscriber_chatId\", chatId);\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"✅ Вы подписались на уведомления!\"\n    };\n    return msg;  // идёт напрямую в telegram sender\n}\nif (command === \"/unsubscribe\") {\n    flow.set(\"subscriber_chatId\", null);\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"🔕 Вы отписались от уведомлений.\"\n    };\n    return msg;\n}\n\n// Команды устройству\nif (command === \"/status\") {\n    flow.set(\"cmd_send\", false);\n    msg.topic = \"edu/iot26fs02340/esp32_01/command\";\n    msg.payload = JSON.stringify({ command: \"STATUS\", source: \"telegram_button\", timestamp: Date.now() });\n    return msg;\n}\nif (command === \"/led_on\") {\n    flow.set(\"cmd_send\", true);\n    msg.topic = \"edu/iot26fs02340/esp32_01/command\";\n    msg.payload = JSON.stringify({ command: \"LED_ON\", source: \"telegram_button\", timestamp: Date.now() });\n    return msg;\n}\nif (command === \"/led_off\") {\n    flow.set(\"cmd_send\", true);\n    msg.topic = \"edu/iot26fs02340/esp32_01/command\";\n    msg.payload = JSON.stringify({ command: \"LED_OFF\", source: \"telegram_button\", timestamp: Date.now() });\n    return msg;\n}\n\nif (command === \"/history_t\") {\n    msg._chatId = chatId;\n    // Передаём напрямую в функцию истории — нужен Link или дублируем логику\n    let history = global.get(\"history_temp\") || [];\n    let lines = history.length === 0\n        ? [\"История пуста\"]\n        : history.map(h => {\n            let marker = (h.value > 35 || h.value < 10) ? \" ⚠️\" : \"\";\n            return `${h.time} — ${h.value.toFixed(1)}°C${marker}`;\n        });\n\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"📈 История температуры:\\n\\n\" + lines.join(\"\\n\")\n    };\n    return msg;  // идёт в telegram sender напрямую\n}\n\nif (command === \"/history_h\") {\n    let history = global.get(\"history_hum\") || [];\n    let lines = history.length === 0\n        ? [\"История пуста\"]\n        : history.map(h => `${h.time} — ${h.value.toFixed(1)}%`);\n\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"📉 История влажности:\\n\\n\" + lines.join(\"\\n\")\n    };\n    return msg;\n}\n\nreturn null;",
+        "func": "let chatId = msg.payload.chatId;\nlet command = msg.payload.data;  // /led_on, /led_off, /status, /subscribe, /unsubscribe\n\nflow.set(\"telegram_chatId\", chatId);\n\n// Подписка/отписка — не MQTT, просто сохраняем\nif (command === \"/subscribe\") {\n    flow.set(\"subscriber_chatId\", chatId);\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"✅ Вы подписались на уведомления!\"\n    };\n    return msg;  // идёт напрямую в telegram sender\n}\nif (command === \"/unsubscribe\") {\n    flow.set(\"subscriber_chatId\", null);\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"🔕 Вы отписались от уведомлений.\"\n    };\n    return msg;\n}\n\n// Команды устройству\nif (command === \"/status\") {\n    let pending = flow.get(\"pending_requests\") || [];\n    pending.push(chatId);\n    flow.set(\"pending_requests\", pending);\n    \n    flow.set(\"cmd_send\", false);\n    msg.topic = \"edu/iot26fs02340/esp32_01/command\";\n    msg.payload = JSON.stringify({ command: \"STATUS\", source: \"telegram_button\", timestamp: Date.now() });\n    return msg;\n}\nif (command === \"/led_on\") {\n    flow.set(\"cmd_send\", true);\n    msg.topic = \"edu/iot26fs02340/esp32_01/command\";\n    msg.payload = JSON.stringify({ command: \"LED_ON\", source: \"telegram_button\", timestamp: Date.now() });\n    return msg;\n}\nif (command === \"/led_off\") {\n    flow.set(\"cmd_send\", true);\n    msg.topic = \"edu/iot26fs02340/esp32_01/command\";\n    msg.payload = JSON.stringify({ command: \"LED_OFF\", source: \"telegram_button\", timestamp: Date.now() });\n    return msg;\n}\n\nif (command === \"/history_t\") {\n    msg._chatId = chatId;\n    // Передаём напрямую в функцию истории — нужен Link или дублируем логику\n    let history = global.get(\"history_temp\") || [];\n    let lines = history.length === 0\n        ? [\"История пуста\"]\n        : history.map(h => {\n            let marker = (h.value > 35 || h.value < 10) ? \" ⚠️\" : \"\";\n            return `${h.time} — ${h.value.toFixed(1)}°C${marker}`;\n        });\n\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"📈 История температуры:\\n\\n\" + lines.join(\"\\n\")\n    };\n    return msg;  // идёт в telegram sender напрямую\n}\n\nif (command === \"/history_h\") {\n    let history = global.get(\"history_hum\") || [];\n    let lines = history.length === 0\n        ? [\"История пуста\"]\n        : history.map(h => `${h.time} — ${h.value.toFixed(1)}%`);\n\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"📉 История влажности:\\n\\n\" + lines.join(\"\\n\")\n    };\n    return msg;\n}\n\nreturn null;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -1058,8 +1058,8 @@
         "targetType": "full",
         "statusVal": "",
         "statusType": "auto",
-        "x": 370,
-        "y": 200,
+        "x": 390,
+        "y": 840,
         "wires": []
     },
     {
@@ -1128,7 +1128,7 @@
         "type": "mqtt in",
         "z": "c2cb3b23754ceef1",
         "name": "mqtt in: telemetry",
-        "topic": "edu/iot26fs02340/esp32_01/telemetry/",
+        "topic": "edu/iot26fs02340/esp32_01/telemetry/#",
         "qos": "2",
         "datatype": "auto-detect",
         "broker": "067de42875161ee3",
@@ -1136,7 +1136,7 @@
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 100,
+        "x": 120,
         "y": 480,
         "wires": [
             [
@@ -1156,7 +1156,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 350,
+        "x": 390,
         "y": 480,
         "wires": [
             []
@@ -1179,23 +1179,8 @@
         "y": 740,
         "wires": [
             [
-                "ae0c36973671aeee"
-            ]
-        ]
-    },
-    {
-        "id": "ae0c36973671aeee",
-        "type": "json",
-        "z": "c2cb3b23754ceef1",
-        "name": "",
-        "property": "payload",
-        "action": "str",
-        "pretty": false,
-        "x": 330,
-        "y": 740,
-        "wires": [
-            [
-                "7b2fb67c2b8aaf3f"
+                "7b2fb67c2b8aaf3f",
+                "674e034f4f34a749"
             ]
         ]
     },
@@ -1211,7 +1196,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 530,
+        "x": 590,
         "y": 740,
         "wires": [
             [
@@ -1231,7 +1216,7 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 800,
+        "x": 860,
         "y": 740,
         "wires": [
             [
@@ -1278,5 +1263,22 @@
                 "08c931b9bb30d70f"
             ]
         ]
+    },
+    {
+        "id": "e2e42905bd722fa2",
+        "type": "debug",
+        "z": "c2cb3b23754ceef1",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": true,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 350,
+        "y": 220,
+        "wires": []
     }
 ]
