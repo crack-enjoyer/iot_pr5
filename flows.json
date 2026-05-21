@@ -853,8 +853,8 @@
         "type": "function",
         "z": "c2cb3b23754ceef1",
         "name": "Маршрутизатор команд",
-        "func": "// Сохраняем chatId для использования во всех ветвях\nmsg._chatId = msg.payload.chatId;\n\nlet type = msg.payload.type;\nlet content = msg.payload.content;\n\nif (type === \"callback_query\") {\n    let callbackMsg = {\n        _chatId: msg.payload.chatId,\n        payload: {\n            chatId:    msg.payload.chatId,\n            type:      \"callback_query\",\n            data:      msg.payload.content,\n            // Безопасное обращение — message может отсутствовать\n            messageId: msg.payload.message ? msg.payload.message.message_id : null\n        }\n    };\n    return [null, null, null, null, callbackMsg, null];\n}\n\n// Текстовые команды\nif (type === \"message\") {\n    if (content === \"/start\") return [msg, null, null, null, null, null];\n    if (content === \"/status\") return [null, msg, null, null, null, null];\n    if (content === \"/led_on\") return [null, null, msg, null, null, null];\n    if (content === \"/led_off\") return [null, null, null, msg, null, null];\n    if (content === \"/subscribe\" ||\n        content === \"/unsubscribe\") return [null, null, null, null, null, msg];\n}\n\nreturn [null, null, null, null, null, null];",
-        "outputs": 6,
+        "func": "msg._chatId = msg.payload.chatId;\nlet type = msg.payload.type;\nlet content = msg.payload.content;\n\nif (type === \"callback_query\") {\n    let callbackMsg = {\n        _chatId: msg.payload.chatId,\n        payload: {\n            chatId: msg.payload.chatId,\n            type: \"callback_query\",\n            data: msg.payload.content,\n            messageId: msg.payload.message ? msg.payload.message.message_id : null\n        }\n    };\n    return [null, null, null, null, callbackMsg, null, null, null];\n}\n\nif (type === \"message\") {\n    if (content === \"/start\") return [msg, null, null, null, null, null, null, null];\n    if (content === \"/status\") return [null, msg, null, null, null, null, null, null];\n    if (content === \"/led_on\") return [null, null, msg, null, null, null, null, null];\n    if (content === \"/led_off\") return [null, null, null, msg, null, null, null, null];\n    if (content === \"/subscribe\" ||\n        content === \"/unsubscribe\") return [null, null, null, null, null, msg, null, null];\n    if (content === \"/history_t\") return [null, null, null, null, null, null, msg, null];\n    if (content === \"/history_h\") return [null, null, null, null, null, null, null, msg];\n}\n\nreturn [null, null, null, null, null, null, null, null];",
+        "outputs": 8,
         "timeout": "1",
         "noerr": 0,
         "initialize": "",
@@ -880,6 +880,12 @@
             ],
             [
                 "f01845f7d2702787"
+            ],
+            [
+                "3b7c40366ba4d24a"
+            ],
+            [
+                "14554f4bad33125d"
             ]
         ]
     },
@@ -895,8 +901,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 670,
-        "y": 200,
+        "x": 730,
+        "y": 60,
         "wires": [
             [
                 "08c931b9bb30d70f"
@@ -908,15 +914,15 @@
         "type": "function",
         "z": "c2cb3b23754ceef1",
         "name": "ответ /status",
-        "func": "// Добавляем chatId в очередь ожидающих ответа\nlet pending = flow.get(\"pending_requests\") || [];\npending.push(msg._chatId);\nflow.set(\"pending_requests\", pending);\n\nmsg.topic   = \"edu/iot26fs02340/esp32_01/command\";\nmsg.payload = JSON.stringify({\n    command:   \"STATUS\",\n    source:    \"telegram\",\n    timestamp: Date.now()\n});\nreturn msg;",
+        "func": "// Добавляем chatId в очередь ожидающих ответа\nlet pending = flow.get(\"pending_requests\") || [];\npending.push(msg._chatId);\nflow.set(\"pending_requests\", pending);\n\nmsg.topic = \"edu/iot26fs02340/esp32_01/command\";\nmsg.payload = JSON.stringify({\n    command: \"STATUS\",\n    source: \"telegram\",\n    timestamp: Date.now()\n});\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 670,
-        "y": 260,
+        "x": 730,
+        "y": 120,
         "wires": [
             [
                 "d481bfb753316c9b",
@@ -938,8 +944,8 @@
         "correl": "",
         "expiry": "",
         "broker": "067de42875161ee3",
-        "x": 1010,
-        "y": 80,
+        "x": 1090,
+        "y": 20,
         "wires": []
     },
     {
@@ -947,15 +953,15 @@
         "type": "function",
         "z": "c2cb3b23754ceef1",
         "name": "ответ /led_on",
-        "func": "flow.set(\"telegram_chatId\", msg._chatId);\nflow.set(\"cmd_send\", true);  // ждём подтверждения выполнения\n\nmsg.topic = \"edu/iot26fs02340/esp32_01/command\";\nmsg.payload = JSON.stringify({\n    command: \"LED_ON\",\n    source: \"telegram\",\n    timestamp: Date.now()\n});\nreturn msg;",
+        "func": "// LED_ON\nflow.set(\"telegram_chatId\", msg._chatId);\nflow.set(\"cmd_send\", true);\n\nmsg.topic = \"edu/iot26fs02340/esp32_01/command\";\nmsg.payload = JSON.stringify({\n    command: \"LED_ON\",\n    source: \"telegram\",\n    timestamp: Date.now()\n});\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 680,
-        "y": 320,
+        "x": 740,
+        "y": 180,
         "wires": [
             [
                 "d481bfb753316c9b",
@@ -968,15 +974,15 @@
         "type": "function",
         "z": "c2cb3b23754ceef1",
         "name": "ответ /led_off",
-        "func": "flow.set(\"telegram_chatId\", msg._chatId);\nflow.set(\"cmd_send\", true);  // ждём подтверждения выполнения\n\nmsg.topic = \"edu/iot26fs02340/esp32_01/command\";\nmsg.payload = JSON.stringify({\n    command: \"LED_OFF\",\n    source: \"telegram\",\n    timestamp: Date.now()\n});\nreturn msg;",
+        "func": "// LED_OFF\nflow.set(\"telegram_chatId\", msg._chatId);\nflow.set(\"cmd_send\", true);\n\nmsg.topic = \"edu/iot26fs02340/esp32_01/command\";\nmsg.payload = JSON.stringify({\n    command: \"LED_OFF\",\n    source: \"telegram\",\n    timestamp: Date.now()\n});\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 680,
-        "y": 380,
+        "x": 740,
+        "y": 240,
         "wires": [
             [
                 "d481bfb753316c9b",
@@ -989,15 +995,15 @@
         "type": "function",
         "z": "c2cb3b23754ceef1",
         "name": "обработка кнопок",
-        "func": "let chatId = msg.payload.chatId;\nlet command = msg.payload.data;  // /led_on, /led_off, /status, /subscribe, /unsubscribe\n\nflow.set(\"telegram_chatId\", chatId);\n\n// Подписка/отписка — не MQTT, просто сохраняем\nif (command === \"/subscribe\") {\n    flow.set(\"subscriber_chatId\", chatId);\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"✅ Вы подписались на уведомления!\"\n    };\n    return msg;  // идёт напрямую в telegram sender\n}\nif (command === \"/unsubscribe\") {\n    flow.set(\"subscriber_chatId\", null);\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"🔕 Вы отписались от уведомлений.\"\n    };\n    return msg;\n}\n\n// Команды устройству\nif (command === \"/status\") {\n    flow.set(\"cmd_send\", false);\n    msg.topic = \"edu/iot26fs02340/esp32_01/command\";\n    msg.payload = JSON.stringify({ command: \"STATUS\", source: \"telegram_button\", timestamp: Date.now() });\n    return msg;\n}\nif (command === \"/led_on\") {\n    flow.set(\"cmd_send\", true);\n    msg.topic = \"edu/iot26fs02340/esp32_01/command\";\n    msg.payload = JSON.stringify({ command: \"LED_ON\", source: \"telegram_button\", timestamp: Date.now() });\n    return msg;\n}\nif (command === \"/led_off\") {\n    flow.set(\"cmd_send\", true);\n    msg.topic = \"edu/iot26fs02340/esp32_01/command\";\n    msg.payload = JSON.stringify({ command: \"LED_OFF\", source: \"telegram_button\", timestamp: Date.now() });\n    return msg;\n}\n\nreturn null;",
+        "func": "let chatId = msg.payload.chatId;\nlet command = msg.payload.data;  // /led_on, /led_off, /status, /subscribe, /unsubscribe\n\nflow.set(\"telegram_chatId\", chatId);\n\n// Подписка/отписка — не MQTT, просто сохраняем\nif (command === \"/subscribe\") {\n    flow.set(\"subscriber_chatId\", chatId);\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"✅ Вы подписались на уведомления!\"\n    };\n    return msg;  // идёт напрямую в telegram sender\n}\nif (command === \"/unsubscribe\") {\n    flow.set(\"subscriber_chatId\", null);\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"🔕 Вы отписались от уведомлений.\"\n    };\n    return msg;\n}\n\n// Команды устройству\nif (command === \"/status\") {\n    flow.set(\"cmd_send\", false);\n    msg.topic = \"edu/iot26fs02340/esp32_01/command\";\n    msg.payload = JSON.stringify({ command: \"STATUS\", source: \"telegram_button\", timestamp: Date.now() });\n    return msg;\n}\nif (command === \"/led_on\") {\n    flow.set(\"cmd_send\", true);\n    msg.topic = \"edu/iot26fs02340/esp32_01/command\";\n    msg.payload = JSON.stringify({ command: \"LED_ON\", source: \"telegram_button\", timestamp: Date.now() });\n    return msg;\n}\nif (command === \"/led_off\") {\n    flow.set(\"cmd_send\", true);\n    msg.topic = \"edu/iot26fs02340/esp32_01/command\";\n    msg.payload = JSON.stringify({ command: \"LED_OFF\", source: \"telegram_button\", timestamp: Date.now() });\n    return msg;\n}\n\nif (command === \"/history_t\") {\n    msg._chatId = chatId;\n    // Передаём напрямую в функцию истории — нужен Link или дублируем логику\n    let history = global.get(\"history_temp\") || [];\n    let lines = history.length === 0\n        ? [\"История пуста\"]\n        : history.map(h => {\n            let marker = (h.value > 35 || h.value < 10) ? \" ⚠️\" : \"\";\n            return `${h.time} — ${h.value.toFixed(1)}°C${marker}`;\n        });\n\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"📈 История температуры:\\n\\n\" + lines.join(\"\\n\")\n    };\n    return msg;  // идёт в telegram sender напрямую\n}\n\nif (command === \"/history_h\") {\n    let history = global.get(\"history_hum\") || [];\n    let lines = history.length === 0\n        ? [\"История пуста\"]\n        : history.map(h => `${h.time} — ${h.value.toFixed(1)}%`);\n\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"📉 История влажности:\\n\\n\" + lines.join(\"\\n\")\n    };\n    return msg;\n}\n\nreturn null;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 690,
-        "y": 440,
+        "x": 750,
+        "y": 300,
         "wires": [
             [
                 "08c931b9bb30d70f",
@@ -1017,8 +1023,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 720,
-        "y": 500,
+        "x": 780,
+        "y": 360,
         "wires": [
             [
                 "08c931b9bb30d70f"
@@ -1111,6 +1117,162 @@
         "libs": [],
         "x": 620,
         "y": 640,
+        "wires": [
+            [
+                "08c931b9bb30d70f"
+            ]
+        ]
+    },
+    {
+        "id": "f3c9e70385517f91",
+        "type": "mqtt in",
+        "z": "c2cb3b23754ceef1",
+        "name": "mqtt in: telemetry",
+        "topic": "edu/iot26fs02340/esp32_01/telemetry/",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "067de42875161ee3",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 100,
+        "y": 480,
+        "wires": [
+            [
+                "2cc4c0603bf9cdcb"
+            ]
+        ]
+    },
+    {
+        "id": "2cc4c0603bf9cdcb",
+        "type": "function",
+        "z": "c2cb3b23754ceef1",
+        "name": "Сохранить телеметрию",
+        "func": "// Читаем текущую телеметрию из контекста (или создаём пустую)\nlet telemetry = global.get(\"deviceTelemetry\") || {\n    device: \"esp32_01\",\n    temperature: null,\n    humidity: null,\n    timestamp: null\n};\n\nlet time = new Date().toLocaleTimeString(\"ru-RU\", { hour: \"2-digit\", minute: \"2-digit\" });\n\n// Определяем тип данных по топику и обновляем нужное поле\nif (msg.topic.includes(\"temperature\")) {\n    let val = parseFloat(msg.payload);\n    if (!isNaN(val)) {\n        telemetry.temperature = val;\n\n        let histT = global.get(\"history_temp\") || [];\n        histT.push({ time: time, value: val });\n        if (histT.length > 10) histT.shift();\n        global.set(\"history_temp\", histT);\n    }\n\n    // Аномалия температуры — выше 35 или ниже 10\n    if (val > 35 || val < 10) {\n        global.set(\"anomaly_temp\", { value: val, time: time });\n    } else {\n        global.set(\"anomaly_temp\", null);\n    }\n} else if (msg.topic.includes(\"humidity\")) {\n    let val = parseFloat(msg.payload);\n    if (!isNaN(val)) {\n        telemetry.humidity = val;\n        \n        let histH = global.get(\"history_hum\") || [];\n        histH.push({ time: time, value: val });\n        if (histH.length > 10) histH.shift();\n        global.set(\"history_hum\", histH);\n    }\n}\n\n// Обновляем время последнего сообщения\ntelemetry.timestamp = Date.now();\n\n// Сохраняем в глобальный контекст\nglobal.set(\"deviceTelemetry\", telemetry);\n\n// Также фиксируем время активности устройства\n// (используется в задании 3 для проверки онлайн-статуса)\nglobal.set(\"deviceLastSeen\", Date.now());\n\nreturn null; // Ничего не отправляем дальше",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6885f18c9652b9e6",
+        "type": "mqtt in",
+        "z": "c2cb3b23754ceef1",
+        "name": "mqtt in: state",
+        "topic": "edu/iot26fs02340/esp32_01/state",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "067de42875161ee3",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 740,
+        "wires": [
+            [
+                "ae0c36973671aeee"
+            ]
+        ]
+    },
+    {
+        "id": "ae0c36973671aeee",
+        "type": "json",
+        "z": "c2cb3b23754ceef1",
+        "name": "",
+        "property": "payload",
+        "action": "str",
+        "pretty": false,
+        "x": 330,
+        "y": 740,
+        "wires": [
+            [
+                "7b2fb67c2b8aaf3f"
+            ]
+        ]
+    },
+    {
+        "id": "7b2fb67c2b8aaf3f",
+        "type": "function",
+        "z": "c2cb3b23754ceef1",
+        "name": "Сохраняем state",
+        "func": "global.set(\"deviceState\", msg.payload);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 530,
+        "y": 740,
+        "wires": [
+            [
+                "a368baba97a7e73d"
+            ]
+        ]
+    },
+    {
+        "id": "a368baba97a7e73d",
+        "type": "function",
+        "z": "c2cb3b23754ceef1",
+        "name": "Уведомление подписанным",
+        "func": "// Получаем очередь /status запросов и флаг команды LED\nlet pending = flow.get(\"pending_requests\") || [];\nlet cmdSend = flow.get(\"cmd_send\");\nlet cmdChatId = flow.get(\"telegram_chatId\");\nlet state = msg.payload;  // объект после json + сохранения\n\n// Никто не ждёт — выходим тихо\nif (pending.length === 0 && !cmdSend) return null;\n\nlet ledStatus = state.led_on ? \"💡 Включён\" : \"⚫ Выключен\";\nlet time = new Date().toLocaleTimeString(\"ru-RU\");\n\n// ── Построение кнопок ──\nfunction buildKeyboard(chatId) {\n    let lastSeen = global.get(\"deviceLastSeen\");\n    let subscriberId = flow.get(\"subscriber_chatId\");\n    let isOnline = lastSeen && (Date.now() - lastSeen) < 30000;\n    let isSubscribed = subscriberId === chatId;\n\n    let buttons = [];\n\n    // Статус и история — всегда\n    buttons.push([\n        { text: \"📊 Статус\", callback_data: \"/status\" },\n        { text: \"🌡 История T\", callback_data: \"/history_t\" },\n        { text: \"💧 История H\", callback_data: \"/history_h\" }\n    ]);\n\n    // LED — только если онлайн\n    if (isOnline) {\n        if (state.led_on) {\n            buttons.push([{ text: \"💡 Выключить свет\", callback_data: \"/led_off\" }]);\n        } else {\n            buttons.push([{ text: \"⚫ Включить свет\", callback_data: \"/led_on\" }]);\n        }\n    } else {\n        buttons.push([{ text: \"⚠️ Устройство оффлайн\", callback_data: \"/status\" }]);\n    }\n\n    // Подписка\n    if (isSubscribed) {\n        buttons.push([{ text: \"🔕 Отписаться\", callback_data: \"/unsubscribe\" }]);\n    } else {\n        buttons.push([{ text: \"🔔 Подписаться\", callback_data: \"/subscribe\" }]);\n    }\n\n    return { reply_markup: { inline_keyboard: buttons } };\n}\n\n// ── Формируем текст ответа ──\nlet content;\nif (cmdSend) {\n    content = `✅ Команда выполнена!\\n\\nСостояние устройства:\\nLED: ${ledStatus}\\nВремя: ${time}`;\n} else {\n    content = `📊 Состояние устройства:\\nLED: ${ledStatus}\\nВремя: ${time}`;\n}\n\n// ── Собираем список получателей ──\n// Все из очереди /status\nlet recipients = [...pending];\n\n// Отправитель команды LED (если не уже в очереди)\nif (cmdSend && cmdChatId && !recipients.includes(cmdChatId)) {\n    recipients.push(cmdChatId);\n}\n\n// ── Формируем массив сообщений ──\n// Node-RED отправит каждый элемент массива как отдельное сообщение\nlet messages = recipients.map(cid => ({\n    payload: {\n        chatId: cid,\n        type: \"message\",\n        content: content,\n        options: buildKeyboard(cid)\n    }\n}));\n\n// ── Сбрасываем состояние ──\nflow.set(\"pending_requests\", []);\nflow.set(\"cmd_send\", null);\nflow.set(\"telegram_chatId\", null);\n\n// Возвращаем массив — каждый элемент уйдёт отдельным сообщением\nreturn messages;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 800,
+        "y": 740,
+        "wires": [
+            [
+                "08c931b9bb30d70f"
+            ]
+        ]
+    },
+    {
+        "id": "3b7c40366ba4d24a",
+        "type": "function",
+        "z": "c2cb3b23754ceef1",
+        "name": "ответ /history_T",
+        "func": "let chatId = msg._chatId;\nlet history = global.get(\"history_temp\") || [];\n\nif (history.length === 0) {\n    msg.payload = {\n        chatId: chatId,\n        type: \"message\",\n        content: \"🌡 История температуры пуста.\\nДождитесь первых измерений.\"\n    };\n    return msg;\n}\n\n// Нормальный диапазон для маркировки выбросов\nlet lines = history.map(h => {\n    let marker = (h.value > 35 || h.value < 10) ? \" ⚠️\" : \"\";\n    return `${h.time} — ${h.value.toFixed(1)}°C${marker}`;\n});\n\nmsg.payload = {\n    chatId: chatId,\n    type: \"message\",\n    content: \"📈 История температуры (последние 10):\\n\\n\" + lines.join(\"\\n\"),\n    options: {\n        reply_markup: {\n            inline_keyboard: [[\n                { text: \"📊 Статус\", callback_data: \"/status\" },\n                { text: \"💧 История H\", callback_data: \"/history_h\" }\n            ]]\n        }\n    }\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 420,
+        "wires": [
+            [
+                "08c931b9bb30d70f"
+            ]
+        ]
+    },
+    {
+        "id": "14554f4bad33125d",
+        "type": "function",
+        "z": "c2cb3b23754ceef1",
+        "name": "ответ /history_H",
+        "func": "let chatId  = msg._chatId;\nlet history = global.get(\"history_hum\") || [];\n\nif (history.length === 0) {\n    msg.payload = {\n        chatId:  chatId,\n        type:    \"message\",\n        content: \"💧 История влажности пуста.\\nДождитесь первых измерений.\"\n    };\n    return msg;\n}\n\nlet lines = history.map(h => {\n    let marker = (h.value > 100 || h.value < 0) ? \" ⚠️\" : \"\";\n    return `${h.time} — ${h.value.toFixed(1)}%${marker}`;\n});\n\nmsg.payload = {\n    chatId:  chatId,\n    type:    \"message\",\n    content: \"📉 История влажности (последние 10):\\n\\n\" + lines.join(\"\\n\"),\n    options: {\n        reply_markup: {\n            inline_keyboard: [[\n                { text: \"📊 Статус\",    callback_data: \"/status\"    },\n                { text: \"🌡 История T\", callback_data: \"/history_t\" }\n            ]]\n        }\n    }\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 480,
         "wires": [
             [
                 "08c931b9bb30d70f"
